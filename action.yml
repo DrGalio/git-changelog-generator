@@ -1,0 +1,24 @@
+name: 'Changelog Generator'
+description: 'Auto-generate changelog from git commits with conventional commit support'
+branding:
+  icon: 'file-text'
+  color: 'blue'
+inputs:
+  token:
+    description: 'GitHub token'
+    required: true
+    default: '${{ github.token }}'
+  from:
+    description: 'From tag/commit'
+    required: false
+  to:
+    description: 'To tag/commit'
+    required: false
+    default: 'HEAD'
+  output:
+    description: 'Output file path'
+    required: false
+    default: 'CHANGELOG.md'
+runs:
+  using: 'node20'
+  main: 'index.js'
